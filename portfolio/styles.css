@@ -323,18 +323,29 @@ main {
 }
 .tools-lead { grid-column: 1; container-type: inline-size; }   /* the headline sizes to this width */
 /* Headline line breaks: two lines on desktop, three on phones */
-/* Opening statements' line breaks (Nov 27): two lines, then the narrow
-   set on small phones (599px and down) */
-.br-narrow { display: none; }
+/* Opening statements' line breaks: two lines, then the narrow sets at
+   599px and down. Case Studies goes to three lines ("I make tools to /
+   help small teams / do big work.", longest about 7.8em) and to four
+   only at 479px and down ("I make / tools to help / small teams / do big
+   work.", about 6.2em) (Patrick, Nov 29). The narrow size fills the width
+   with the page's longest narrow line (--ln). */
+.br-narrow, .br-three, .br-four { display: none; }
 .br-desk { display: inline; }
 @media (max-width: 599px) {
 	.br-desk { display: none; }
-	.br-narrow { display: inline; }
-	.view .tools-intro strong, .view .about-follow { font-size: round(down, min(var(--head-max), calc((100cqi - 10px) / 6.2)), 1px); }
+	.br-narrow, .br-three { display: inline; }
+	.view { --ln: 6.2; }
+	#view-automation { --ln: 7.8; }
+	.view .tools-intro strong, .view .about-follow { font-size: round(down, min(var(--head-max), calc((100cqi - 10px) / var(--ln))), 1px); }
 	/* The stats go 2x2 here too, with the narrow headline (Nov 27; were 2x2
 	   from 874px, which left wide empty columns) */
 	.view .tools-stats { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); row-gap: var(--head-gap); }
-	.view .tools-stats > li { --num-size: round(down, calc(0.74 * min(var(--head-max), (var(--w) - 10px) / 6.2)), 1px); }
+	.view .tools-stats > li { --num-size: round(down, calc(0.74 * min(var(--head-max), (var(--w) - 10px) / var(--ln))), 1px); }
+}
+@media (max-width: 479px) {
+	.br-three { display: none; }
+	.br-four { display: inline; }
+	#view-automation { --ln: 6.2; }
 }
 
 /* Orange rule between the opener and the featured tools, full width,
