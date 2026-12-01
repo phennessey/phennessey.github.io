@@ -16,14 +16,14 @@
 <body>
 
 	<header class="site-header">
-		<a class="identity" href="#case-studies">
+		<a class="identity" href="#tools">
 			<span class="identity-name"><span class="wm-word">Patrick</span> <span class="wm-word">Hennessey</span></span>
 			<span class="identity-sub">Production Design &amp; <span class="sub-line2">Automation Systems</span></span>
 		</a>
 		<!-- Contact: mail, LinkedIn, GitHub, top right above the nav -->
 		<nav class="site-nav" aria-label="Main">
-			<a class="nav-link" href="#case-studies" data-view="automation">Case Studies</a>
-			<a class="nav-link" href="#brand-work" data-view="production">Brand Work</a>
+			<a class="nav-link" href="#tools" data-view="automation">Tools</a>
+			<a class="nav-link" href="#gallery" data-view="production">Gallery</a>
 			<a class="nav-link" href="#about" data-view="about">About</a>
 		</nav>
 	</header>
@@ -33,7 +33,7 @@
 
 		<!-- Production: the default view. ui.js fills #projects with one
 		     #agency section per agency, each holding its projects from #project. -->
-		<section class="view" id="view-production" data-view="production" aria-label="Brand Work" hidden>
+		<section class="view" id="view-production" data-view="production" aria-label="Gallery" hidden>
 			<!-- Opener (Nov 26): a headline in the Case Studies headline style, then Patrick's logo arrangement -->
 			<div class="tools gallery-intro">
 				<div class="tools-lead">
@@ -45,10 +45,10 @@
 			<div class="projects" id="projects"></div>
 		</section>
 
-		<!-- Case Studies (#case-studies; called Tools on Nov 25-26; old #tools and #automation links still work):
+		<!-- Tools (#tools; called Case Studies Nov 26-30, #case-studies and #automation links still work):
 		     tools built at Cinco and Fiction. ui.js fills the featured tools and
 		     the toolbox grid from TOOLS_FEATURED and TOOLS_MORE. -->
-		<section class="view" id="view-automation" data-view="automation" aria-label="Case Studies">
+		<section class="view" id="view-automation" data-view="automation" aria-label="Tools">
 			<div class="tools">
 
 				<!-- Opener (Nov 26): the headline, the four stats, the app icons under their heading, then the orange rule -->
@@ -171,6 +171,6 @@
 		</article>
 	</template>
 
-	<script src="ui.js?v=20261126i"></script>
+	<script src="ui.js?v=20261130a"></script>
 </body>
 </html>
